@@ -1,0 +1,76 @@
+import React from 'react';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+
+function Dashboard() {
+
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+
+    try {
+
+      await axios.post(
+        'http://localhost:5000/api/auth/logout'
+      );
+
+      localStorage.removeItem('token');
+
+      navigate('/login');
+
+    } catch (error) {
+
+      console.log('Logout failed', error);
+
+    }
+
+  };
+
+  return (
+
+    <div>
+
+      <h1>Dashboard</h1>
+
+      <button onClick={handleLogout}>
+        Logout
+      </button>
+
+    </div>
+
+  );
+
+}
+
+export default Dashboard;
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+
+const authRoutes = require('./routes/authRoutes');
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.use('/api/auth', authRoutes);
+
+app.listen(5000, () => {
+  console.log('Server running on port 5000');
+});
+const express = require('express');
+
+const router = express.Router();
+
+// LOGOUT API
+router.post('/logout', (req, res) => {
+
+  res.status(200).json({
+    success: true,
+    message: 'Logout successful'
+  });
+
+});
+
+module.exports = router;
